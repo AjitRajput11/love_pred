@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me? ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        h1 i {
+            color: #ff4757;
+            margin-right: 15px;
+        }
+        
+        .question-box {
+            background-color: #fff5f7;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 3px dashed #ffb8c6;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.1);
+        }
+        
+        .question-text {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .options-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+            position: relative;
+            min-height: 180px;
+        }
+        
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            min-width: 200px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            z-index: 10;
+        }
+        
+        .btn-yes:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(91, 134, 229, 0.3);
+            background: linear-gradient(to right, #2bb8c4, #4a76d4);
+        }
+        
+        .btn-yes:active {
+            transform: translateY(0);
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            position: absolute;
+            transition: top 0.5s, left 0.5s;
+        }
+        
+        .btn-no:hover {
+            background: linear-gradient(to right, #ff6b4a, #fea766);
+        }
+        
+        .congrats-message {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 0.8s ease;
+            box-shadow: 0 10px 25px rgba(120, 255, 214, 0.3);
+        }
+        
+        .congrats-message h2 {
+            color: #2e8b57;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .congrats-message p {
+            font-size: 1.5rem;
+            color: #2e8b57;
+            margin-bottom: 20px;
+        }
+        
+        .heart-animation {
+            font-size: 3rem;
+            color: #ff4757;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        .counter {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: #666;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .counter span {
+            font-weight: bold;
+            color: #ff6b8b;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .question-text { font-size: 1.8rem; }
+            .btn { font-size: 1.5rem; min-width: 150px; padding: 15px 30px; }
+            .options-container { min-height: 220px; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+            .question-text { font-size: 1.5rem; }
+            .options-container { flex-direction: column; align-items: center; min-height: 300px; }
+            .btn { width: 100%; max-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-heart"></i> Love Checker <i class="fas fa-heart"></i></h1>
+        
+        <div class="question-box">
+            <p class="question-text">Do you love me? 💕</p>
+            <p style="color: #666; font-size: 1.2rem;">Choose wisely...</p>
+        </div>
+        
+        <div class="options-container" id="optionsContainer">
+            <button class="btn btn-yes" id="yesBtn">Yes! 💖</button>
+            <button class="btn btn-no" id="noBtn">No 😢</button>
+        </div>
+        
+        <div class="congrats-message" id="congratsMessage">
+            <h2>Congratulations! 🎉</h2>
+            <p>That's a great choice! You've made my day! 💕</p>
+            <div class="heart-animation">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <div class="counter">
+            <p>Attempts to click "No": <span id="noAttempts">0</span></p>
+            <p>"Yes" clicked: <span id="yesClicks">0</span> time(s)</p>
+        </div>
+        
+        <div class="footer">
+            <p>Made by ajit's <i class="fas fa-heart" style="color:#ff4757;"></i> | Try clicking the "No" button!</p>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const congratsMessage = document.getElementById('congratsMessage');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const noAttemptsElement = document.getElementById('noAttempts');
+        const yesClicksElement = document.getElementById('yesClicks');
+        
+        // Initialize counters
+        let noAttempts = 0;
+        let yesClicks = 0;
+        
+        // Function to move the "No" button to a random position
+        function moveNoButton() {
+            // Get container dimensions
+            const containerWidth = optionsContainer.clientWidth;
+            const containerHeight = optionsContainer.clientHeight;
+            
+            // Get button dimensions
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            
+            // Calculate max positions to keep button within container
+            const maxX = containerWidth - buttonWidth;
+            const maxY = containerHeight - buttonHeight;
+            
+            // Generate random position
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Update attempts counter
+            noAttempts++;
+            noAttemptsElement.textContent = noAttempts;
+            
+            // Add a small shake animation to the "No" button
+            noBtn.style.animation = 'none';
+            setTimeout(() => {
+                noBtn.style.animation = 'fadeIn 0.5s ease';
+            }, 10);
+        }
+        
+        // Function to handle "Yes" button click
+        function handleYesClick() {
+            // Show congratulatory message
+            congratsMessage.style.display = 'block';
+            
+            // Update yes clicks counter
+            yesClicks++;
+            yesClicksElement.textContent = yesClicks;
+            
+            // Move the "No" button to the center (as a nice gesture)
+            const containerWidth = optionsContainer.clientWidth;
+            const containerHeight = optionsContainer.clientHeight;
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            
+            const centerX = (containerWidth - buttonWidth) / 2;
+            const centerY = (containerHeight - buttonHeight) / 2;
+            
+            // Position "No" button in the center
+            noBtn.style.left = `${centerX}px`;
+            noBtn.style.top = `${centerY}px`;
+            
+            // Add celebration effect
+            addConfettiEffect();
+            
+            // Change the text of the yes button
+            const messages = [
+                "You're amazing! 💖",
+                "I knew it! 😍",
+                "Best decision ever! 🎉",
+                "Yay! You made me smile! 😊",
+                "My heart is happy! 💕"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            yesBtn.innerHTML = randomMessage;
+            
+            // Make the yes button bigger temporarily
+            yesBtn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                yesBtn.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Function to add a simple confetti effect
+        function addConfettiEffect() {
+            const colors = ['#ff6b8b', '#36d1dc', '#5b86e5', '#ff7e5f', '#a8ff78', '#78ffd6'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = '❤️';
+                    confetti.style.position = 'absolute';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.zIndex = '9999';
+                    confetti.style.opacity = '0.9';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animate the confetti
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Remove confetti after animation
+                    animation.onfinish = () => {
+                        document.body.removeChild(confetti);
+                    };
+                }, i * 50);
+            }
+        }
+        
+        // Set up event listeners
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', moveNoButton);
+        
+        yesBtn.addEventListener('click', handleYesClick);
+        
+        // Also move the button if user tries to tab to it and press enter
+        noBtn.addEventListener('focus', moveNoButton);
+        
+        // Initialize the "No" button position
+        window.addEventListener('load', () => {
+            // Set initial position for "No" button
+            noBtn.style.position = 'absolute';
+            moveNoButton();
+            
+            // Make sure the button stays within bounds on window resize
+            window.addEventListener('resize', moveNoButton);
+        });
+    </script>
+</body>
+</html>
